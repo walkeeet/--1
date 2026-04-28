@@ -1,13 +1,19 @@
 import os
 from pathlib import Path
 from typing import Optional, List
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        case_sensitive=True,
+        extra="ignore"
+    )
+
     PROJECT_NAME: str = "RAG Question Answering System"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
@@ -33,11 +39,7 @@ class Settings(BaseSettings):
         ".txt"
     ]
 
-    MAX_FILE_SIZE: int = int(os.getenv("MAX_FILE_SIZE", "50 * 1024 * 1024"))
-
-    class Config:
-        env_file = ".env"
-        case_sensitive = True
+    MAX_FILE_SIZE: int = int(os.getenv("MAX_FILE_SIZE", "52428800"))
 
 
 settings = Settings()
